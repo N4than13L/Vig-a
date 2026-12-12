@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO(brand): use the project title and favicon once the identity is defined. -->
+    <title>Product analytics starter</title>
+    <script>
+      // Applies the stored theme before first paint to avoid a flash of the wrong theme.
+      // Keep the storage key in sync with src/components/layout/theme-context.ts.
+      ;(function () {
+        try {
+          var stored = window.localStorage.getItem('theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark)
+          document.documentElement.classList.toggle('dark', isDark)
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+        } catch (error) {
+          // localStorage can be blocked; the React provider resolves the theme later.
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

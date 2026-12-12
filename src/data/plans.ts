@@ -1,0 +1,71 @@
+import type { Plan } from "@/types";
+
+/** Fictional pricing used by the demo. Amounts are in minor units (cents). */
+export const PLANS: readonly Plan[] = [
+  {
+    id: "free",
+    name: "Free",
+    description: "For evaluating the product with a single project.",
+    monthlyPriceMinor: 0,
+    yearlyPriceMinor: 0,
+    currency: "EUR",
+    seatsIncluded: 1,
+    eventLimitPerMonth: 10_000,
+    features: [
+      "1 project",
+      "10,000 events per month",
+      "7-day data retention",
+      "Community support",
+    ],
+  },
+  {
+    id: "starter",
+    name: "Starter",
+    description: "For small teams shipping their first product.",
+    monthlyPriceMinor: 2_900,
+    yearlyPriceMinor: 2_400,
+    currency: "EUR",
+    seatsIncluded: 3,
+    eventLimitPerMonth: 100_000,
+    features: [
+      "3 projects",
+      "100,000 events per month",
+      "90-day data retention",
+      "Email support",
+    ],
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    description: "For teams that need funnels, cohorts and segments.",
+    monthlyPriceMinor: 9_900,
+    yearlyPriceMinor: 8_200,
+    currency: "EUR",
+    seatsIncluded: 10,
+    eventLimitPerMonth: 1_000_000,
+    features: [
+      "Unlimited projects",
+      "1,000,000 events per month",
+      "1-year data retention",
+      "Funnels, cohorts and segments",
+      "Priority support",
+    ],
+  },
+  {
+    id: "enterprise",
+    name: "Enterprise",
+    description: "Custom limits, onboarding and support.",
+    monthlyPriceMinor: 49_900,
+    yearlyPriceMinor: 41_500,
+    currency: "EUR",
+    seatsIncluded: 50,
+    eventLimitPerMonth: null,
+    features: [
+      "Unlimited projects",
+      "Unlimited events",
+      "Unlimited data retention",
+      "Single sign-on (demo)",
+      "Dedicated support",
+    ],
+  },
+];

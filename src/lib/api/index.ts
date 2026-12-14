@@ -1,11 +1,19 @@
 import { createDemoDataset, type DemoDataset } from "@/data/demo-dataset";
+import {
+  computeFunnelResult,
+  computeOverviewMetrics,
+  computeRetentionMatrix,
+} from "@/lib/analytics";
+import type { FunnelResult, RetentionMatrix } from "@/lib/analytics";
 import { ApiError, request } from "./client";
 import type {
   Cohort,
+  DateRange,
   Event,
   EventQuery,
   Funnel,
   IsoDate,
+  OverviewReport,
   PaginatedResult,
   Plan,
   Segment,
@@ -92,6 +100,52 @@ export async function getFunnels(): Promise<Funnel[]> {
 
 export async function getCohorts(): Promise<Cohort[]> {
   return request(() => loadDataset().cohorts);
+}
+
+/** Overview metrics and daily series for the selected range. */
+export async function getOverviewReport(
+  range: DateRange,
+): Promise<OverviewReport> {
+  return request(() => {
+    const data = loadDataset();
+    const report = computeOverviewMetrics(data.events, data.sessions, range);
+    return { range, ...report };
+  });
+}
+
+export async function getFunnelById(id: string): Promise<Funnel> {
+  return request(() => {
+    const funnel = loadDataset().funnels.find(
+      (candidate) => candidate.id === id,
+    );
+    if (!funnel) throw new ApiError("not_found", `No funnel with id "${id}".`);
+    return funnel;
+  });
+}
+
+/** Computes a funnel's step conversion for the selected range. */
+export async function getFunnelReport(
+  funnelId: string,
+  range: DateRange,
+): Promise<{ funnel: Funnel; result: FunnelResult }> {
+  return request(() => {
+    const data = loadDataset();
+    const funnel = data.funnels.find((candidate) => candidate.id === funnelId);
+    if (!funnel)
+      throw new ApiError("not_found", `No funnel with id "${funnelId}".`);
+    return { funnel, result: computeFunnelResult(funnel, data.events, range) };
+  });
+}
+
+/** Weekly cohort retention matrix. */
+export async function getRetentionReport(): Promise<RetentionMatrix> {
+  return request(() => {
+    const data = loadDataset();
+    return computeRetentionMatrix(data.cohorts, data.users, data.events, {
+      periods: 8,
+      now: new Date(),
+    });
+  });
 }
 
 export async function getUsers(

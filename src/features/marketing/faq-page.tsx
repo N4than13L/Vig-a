@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+﻿import { Link } from 'react-router'
 import {
   Accordion,
   AccordionContent,
@@ -61,7 +61,7 @@ export function FaqPage() {
           Frequently asked questions
         </h1>
         <p className="mt-4 text-base text-pretty text-muted-foreground">
-          Placeholder answers about the demo, its data and how to connect a real backend.
+          Answers about the Vigía demo, its fictional data, and how to connect a real backend.
         </p>
       </header>
 

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+﻿import { useCallback, useMemo, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -77,7 +77,7 @@ export function EventsPage() {
   return (
     <AppPage
       title="Events"
-      description="Browse the demo event stream. Filters are applied before pagination."
+      description="Browse product events from the demo workspace (sign-ups, projects, invites, and more)."
       actions={<DateRangeSelect value={preset} onChange={(next) => { setPreset(next); setPage(1) }} />}
     >
       <div className="flex flex-col gap-3 rounded-xl border p-4 md:flex-row md:items-end">
@@ -173,7 +173,7 @@ export function EventsPage() {
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-muted-foreground">
-                Showing {(state.data.page - 1) * state.data.pageSize + 1}–
+                Showing {(state.data.page - 1) * state.data.pageSize + 1}â€“
                 {Math.min(state.data.page * state.data.pageSize, state.data.total)} of {state.data.total}
               </p>
               <div className="flex gap-2">

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+﻿import { useCallback, useMemo, useState } from 'react'
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -90,7 +90,7 @@ export function OverviewPage() {
   return (
     <AppPage
       title="Overview"
-      description="How the demo product is doing. Metrics compare the selected range to the previous period of the same length."
+      description="How teams are using the workspace. Metrics compare the selected range to the previous period of the same length."
       actions={<DateRangeSelect value={preset} onChange={setPreset} />}
     >
       {state.status === 'loading' && <OverviewSkeleton />}

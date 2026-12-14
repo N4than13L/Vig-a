@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+﻿import { useCallback, useState } from 'react'
 import { Check } from 'lucide-react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
@@ -101,10 +101,10 @@ export function PricingPage() {
       <header className="max-w-2xl">
         <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Pricing</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Simple plans for the demo
+          Simple plans for growing teams
         </h1>
         <p className="mt-4 text-base text-pretty text-muted-foreground">
-          Sample plans loaded from the demo dataset. Billing is simulated: no card and no payment.
+          Sample plans for a team-collaboration analytics product. Loaded from demo data — no card, no real payment.
         </p>
       </header>
 

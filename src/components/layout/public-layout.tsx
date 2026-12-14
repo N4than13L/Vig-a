@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router'
+﻿import { Link, NavLink, Outlet } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/use-auth'
 import { cn } from '@/lib/utils'
@@ -53,7 +53,7 @@ export function PublicLayout() {
               to="/"
               className="inline-flex min-h-11 items-center rounded-md px-1 text-sm font-semibold tracking-tight"
             >
-              [BRAND]
+              Vigía
             </Link>
             <div className="hidden md:block">
               <PublicNav label="Main" />
@@ -87,7 +87,7 @@ export function PublicLayout() {
       <footer className="border-t">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            [BRAND] demo. All data is fictional and no real user data is collected.
+            Vigía demo. All data is fictional and no real user data is collected.
           </p>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-4 gap-y-1">

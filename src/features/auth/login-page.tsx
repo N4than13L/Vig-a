@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
@@ -72,7 +72,7 @@ export function LoginPage() {
   }
 
   return (
-    <AuthLayout title="Sign in" description="Use the demo account below or bring your own email.">
+    <AuthLayout title="Sign in" description="Sign in to your Vigía demo workspace, or use the demo account below.">
       <form noValidate aria-busy={submitting} onSubmit={handleSubmit} className="space-y-4">
         <FormField
           id="email"
@@ -101,7 +101,7 @@ export function LoginPage() {
           </p>
         )}
         <Button type="submit" className="h-11 w-full" disabled={submitting}>
-          {submitting ? 'Signing in…' : 'Sign in'}
+          {submitting ? 'Signing inâ€¦' : 'Sign in'}
         </Button>
       </form>
 

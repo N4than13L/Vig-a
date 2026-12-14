@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router'
+﻿import { Link, NavLink, Outlet } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/use-auth'
 import { cn } from '@/lib/utils'
@@ -57,7 +57,7 @@ export function AppLayout() {
               to="/"
               className="inline-flex min-h-11 items-center rounded-md px-1 text-sm font-semibold tracking-tight"
             >
-              [BRAND]
+              Vigía
             </Link>
             <span className="hidden max-w-48 truncate rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground sm:inline">
               {session?.workspaceName || 'Demo workspace'}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+﻿import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { toIsoDateTime } from '@/lib/date'
 import { AuthError } from './auth-error'
 import {
@@ -95,7 +95,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     setSession({
       user: buildUser(isDemoAccount ? DEMO_ACCOUNT.name : nameFromEmail(normalizedEmail), normalizedEmail),
-      workspaceName: isDemoAccount ? 'Demo Workspace' : '',
+      workspaceName: isDemoAccount ? 'Vigía demo workspace' : '',
       useCase: null,
       inviteEmail: null,
       // The demo account is already onboarded so the app can be explored in one click.

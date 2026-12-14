@@ -1,4 +1,4 @@
-import { createRandom, type Random } from "@/data/random";
+﻿import { createRandom, type Random } from "@/data/random";
 import { PLANS } from "@/data/plans";
 import { addDays, startOfUtcDay, toIsoDate, toIsoDateTime } from "@/lib/date";
 import type {
@@ -190,7 +190,7 @@ export function createDemoDataset(
 
   const workspace: Workspace = {
     id: WORKSPACE_ID,
-    name: "Demo Workspace",
+    name: "Vigía demo workspace",
     slug: "demo-workspace",
     createdAt: toIsoDateTime(addDays(startDay, -45)),
     timeZone: WORKSPACE_TIME_ZONE,

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -75,7 +75,7 @@ export function OnboardingPage() {
 
   return (
     <AuthLayout
-      title="Set up your workspace"
+      title="Set up your team workspace"
       description="Three short steps. Everything is simulated and stored in this browser only."
     >
       <ol className="mb-6 flex gap-2" aria-label="Onboarding progress">
@@ -129,7 +129,7 @@ export function OnboardingPage() {
 
         {currentStep.id === 'use-case' && (
           <fieldset className="space-y-2">
-            <legend className="text-sm font-medium">What do you want to measure?</legend>
+            <legend className="text-sm font-medium">What do you want to track?</legend>
             {USE_CASE_OPTIONS.map((option) => (
               <label
                 key={option.value}

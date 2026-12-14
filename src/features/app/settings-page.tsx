@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+﻿import { useCallback, useMemo, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -45,7 +45,7 @@ const INITIAL_KEYS: ApiKey[] = [
 ]
 
 function maskKey(prefix: string): string {
-  return `${prefix}${'•'.repeat(20)}`
+  return `${prefix}${'â€¢'.repeat(20)}`
 }
 
 function WorkspaceSection() {
@@ -314,7 +314,7 @@ export function SettingsPage() {
   return (
     <AppPage
       title="Settings"
-      description="Workspace settings, team, example API keys, and simulated billing."
+      description="Workspace settings, team, example API keys, and simulated billing for the Vigía demo."
     >
       <div className="flex flex-col gap-6 lg:flex-row">
         <nav aria-label="Settings sections" className="lg:w-48 lg:shrink-0">

@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+﻿import { Check } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { PlaceholderNote } from './placeholder-note'
@@ -16,7 +16,7 @@ const FEATURES: readonly Feature[] = [
     id: 'events',
     title: 'Event explorer',
     summary:
-      'Browse a paginated list of events with search, type filters and a visible date range.',
+      'Browse product events like sign-ups, project creation, and invites with search and filters.',
     points: [
       'Search by event name, path or session',
       'Filter by event type and calendar day',
@@ -28,7 +28,7 @@ const FEATURES: readonly Feature[] = [
     id: 'funnels',
     title: 'Conversion funnels',
     summary:
-      'Define ordered steps and a conversion window, then compare step-by-step drop-off.',
+      'See how teams move from sign-up to project creation to inviting a teammate.',
     points: [
       'Two or more ordered steps',
       'Conversion window in days',
@@ -40,7 +40,7 @@ const FEATURES: readonly Feature[] = [
     id: 'retention',
     title: 'Retention cohorts',
     summary:
-      'Group users by signup week and track how many return in the following weeks.',
+      'Group teammates by signup week and track how many return to collaborate.',
     points: [
       'Weekly cohort grid',
       'Cohort size next to every row',
@@ -52,7 +52,7 @@ const FEATURES: readonly Feature[] = [
     id: 'segments',
     title: 'Segments and people',
     summary:
-      'Save audience definitions and inspect the fictional users that match them.',
+      'Save audience definitions and inspect the fictional teammates that match them.',
     points: [
       'Dynamic and static segments',
       'Match all or any condition',
@@ -70,10 +70,10 @@ export function FeaturesPage() {
           Features
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Four screens that cover the analytics basics
+          The signals a collaboration product needs
         </h1>
         <p className="mt-4 text-base text-pretty text-muted-foreground">
-          Placeholder overview of the included sections. Each one reads from the same seeded demo
+          Vigía is a simulated analytics workspace for B2B team-collaboration tools. These screens read from the same seeded demo
           dataset through a typed API layer.
         </p>
       </header>

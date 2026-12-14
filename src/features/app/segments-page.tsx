@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+﻿import { useCallback, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -164,7 +164,7 @@ export function SegmentsPage() {
   return (
     <AppPage
       title="Segments"
-      description="Saved audience definitions and the people in this demo workspace."
+      description="Saved audience definitions and the teammates in this demo workspace."
     >
       {state.status === 'loading' && (
         <div className="grid gap-4 lg:grid-cols-3" aria-hidden="true">

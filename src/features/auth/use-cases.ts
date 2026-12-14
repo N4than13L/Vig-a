@@ -1,4 +1,4 @@
-import type { UseCase } from './auth-context'
+﻿import type { UseCase } from './auth-context'
 
 export type UseCaseOption = {
   value: UseCase
@@ -9,22 +9,22 @@ export type UseCaseOption = {
 export const USE_CASE_OPTIONS: readonly UseCaseOption[] = [
   {
     value: 'product',
-    label: 'Product analytics',
-    description: 'Funnels, retention and feature adoption.',
+    label: 'Team collaboration',
+    description: 'Track project creation, invites, and how teams work together.',
   },
   {
     value: 'marketing',
-    label: 'Marketing analytics',
-    description: 'Campaign attribution and landing-page conversion.',
+    label: 'Product adoption',
+    description: 'Activation, feature usage, and upgrade signals.',
   },
   {
     value: 'content',
-    label: 'Content and editorial',
-    description: 'Reading depth and returning readers.',
+    label: 'Customer success',
+    description: 'Onboarding progress and returning-team health.',
   },
   {
     value: 'other',
     label: 'Something else',
-    description: 'Exploring the demo for another use case.',
+    description: 'Exploring the Vigía demo for another use case.',
   },
 ]

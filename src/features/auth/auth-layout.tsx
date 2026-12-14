@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+﻿import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { SkipToContent } from '@/components/layout/skip-link'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
@@ -20,7 +20,7 @@ export function AuthLayout({ title, description, children }: AuthLayoutProps) {
             to="/"
             className="inline-flex min-h-11 items-center rounded-md px-1 text-sm font-semibold tracking-tight"
           >
-            [BRAND]
+            Vigía
           </Link>
           <ThemeToggle />
         </div>

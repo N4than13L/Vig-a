@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+﻿import { useCallback } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -32,7 +32,7 @@ export function RetentionPage() {
   return (
     <AppPage
       title="Retention"
-      description="Weekly cohorts. Each cell shows the share of users who were active during that week after signup."
+      description="Weekly cohorts. Each cell shows the share of teammates who came back during that week after signup."
     >
       {state.status === 'loading' && <Skeleton className="h-72 w-full rounded-xl" />}
 
@@ -77,7 +77,7 @@ export function RetentionPage() {
                       if (!point) {
                         return (
                           <TableCell key={period} className="text-right tabular-nums text-muted-foreground">
-                            —
+                            â€”
                           </TableCell>
                         )
                       }

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+﻿import { useCallback, useMemo, useState } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -46,7 +46,7 @@ export function FunnelsPage() {
   return (
     <AppPage
       title="Funnels"
-      description="See how many users complete each step in order, within the conversion window."
+      description="See how many users complete each activation step in order, within the conversion window."
       actions={<DateRangeSelect value={preset} onChange={setPreset} />}
     >
       {funnelsState.state.status === 'loading' && <Skeleton className="h-48 w-full rounded-xl" />}
@@ -78,7 +78,7 @@ export function FunnelsPage() {
             {selectedFunnel && (
               <p className="text-sm text-muted-foreground">
                 Conversion window: <span className="font-medium text-foreground">{selectedFunnel.conversionWindowDays} days</span>
-                {' · '}
+                {' Â· '}
                 {formatDate(range.from)} to {formatDate(range.to)} (UTC)
               </p>
             )}
@@ -120,7 +120,7 @@ export function FunnelsPage() {
                           {index + 1}. {step.label}
                         </span>
                         <span className="tabular-nums text-muted-foreground">
-                          {formatNumber(step.users)} users · {formatPercent(step.conversionFromFirst)}
+                          {formatNumber(step.users)} users Â· {formatPercent(step.conversionFromFirst)}
                         </span>
                       </div>
                       <div className="h-9 rounded-md bg-muted">
@@ -153,7 +153,7 @@ export function FunnelsPage() {
                         <TableCell className="text-right tabular-nums">{formatNumber(step.users)}</TableCell>
                         <TableCell className="text-right tabular-nums">{formatPercent(step.conversionFromFirst)}</TableCell>
                         <TableCell className="text-right tabular-nums">
-                          {step.conversionFromPrevious === null ? '—' : formatPercent(step.conversionFromPrevious)}
+                          {step.conversionFromPrevious === null ? 'â€”' : formatPercent(step.conversionFromPrevious)}
                         </TableCell>
                         <TableCell className="text-right tabular-nums">{formatNumber(step.dropOff)}</TableCell>
                       </TableRow>

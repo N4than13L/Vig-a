@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { AuthLayout } from '@/features/auth/auth-layout'
@@ -53,7 +53,7 @@ export function SignUpPage() {
 
   return (
     <AuthLayout
-      title="Create a demo account"
+      title="Create your Vigía demo account"
       description="No email is sent and nothing leaves this browser."
     >
       <form noValidate aria-busy={submitting} onSubmit={handleSubmit} className="space-y-4">
@@ -93,7 +93,7 @@ export function SignUpPage() {
           </p>
         )}
         <Button type="submit" className="h-11 w-full" disabled={submitting}>
-          {submitting ? 'Creating account…' : 'Create account'}
+          {submitting ? 'Creating accountâ€¦' : 'Create account'}
         </Button>
       </form>
 

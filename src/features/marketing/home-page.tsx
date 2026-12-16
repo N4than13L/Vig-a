@@ -4,6 +4,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { PlaceholderNote } from './placeholder-note'
+import heroImage from '@/assets/images/hero.jpg'
+import overviewImage from '@/assets/images/overview.jpg'
+import funnelsImage from '@/assets/images/funnels.jpg'
+import retentionImage from '@/assets/images/retention.jpg'
 
 const LOGOS = [
   { short: 'NL', name: 'Northlane (sample)' },
@@ -19,21 +23,24 @@ const FEATURES = [
     title: 'See adoption at a glance',
     description:
       'Track active teammates, sessions, and key workspace events in one overview. Spot drops before they become churn.',
-    image: '[IMAGEN: overview dashboard with metric cards and a trend chart]',
+    image: overviewImage,
+    alt: 'Team reviewing product metrics and workspace activity on a dashboard',
   },
   {
     icon: Filter,
     title: 'Find where activation breaks',
     description:
       'Follow the path from sign-up to project creation to the first invite. See exactly which step loses people.',
-    image: '[IMAGEN: funnel view showing sign-up, project created, invite sent]',
+    image: funnelsImage,
+    alt: 'Team collaborating while analyzing an activation funnel',
   },
   {
     icon: Layers,
     title: 'Know who comes back',
     description:
       'Weekly cohorts show whether new teams return to collaborate after their first week.',
-    image: '[IMAGEN: retention cohort table with weekly return rates]',
+    image: retentionImage,
+    alt: 'Colleagues discussing retention and returning-team trends',
   },
 ] as const
 
@@ -58,61 +65,14 @@ const TESTIMONIALS = [
   },
 ] as const
 
-function MockDashboard() {
+function FeatureVisual({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="w-full rounded-xl border bg-background p-3 shadow-sm sm:p-4">
-      <div className="flex items-center justify-between border-b pb-3">
-        <div className="flex items-center gap-2">
-          <div className="size-2 rounded-full bg-muted-foreground/30" />
-          <div className="h-2 w-20 rounded bg-muted" />
-        </div>
-        <div className="h-6 w-24 rounded-md bg-muted" />
-      </div>
-      <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
-        {[
-          { label: 'Active users', value: '1,284' },
-          { label: 'Sessions', value: '3,402' },
-          { label: 'Avg. session', value: '6m 12s' },
-        ].map((item) => (
-          <div key={item.label} className="rounded-lg border bg-card p-2 sm:p-3">
-            <p className="text-[10px] text-muted-foreground sm:text-xs">{item.label}</p>
-            <p className="mt-1 text-sm font-semibold tabular-nums sm:text-lg">{item.value}</p>
-            <p className="mt-1 text-[10px] text-muted-foreground">+12% sample</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 rounded-lg border bg-card p-3">
-        <p className="text-xs font-medium">Weekly active teams</p>
-        <div className="mt-3 flex h-28 items-end gap-1 sm:h-36 sm:gap-2">
-          {[35, 48, 42, 58, 62, 55, 72].map((height, index) => (
-            <div key={index} className="flex flex-1 flex-col items-center gap-1">
-              <div
-                className="w-full rounded-t-sm bg-chart-2/70"
-                style={{ height: `${height}%` }}
-                aria-hidden="true"
-              />
-              <span className="text-[9px] text-muted-foreground">{['M', 'T', 'W', 'T', 'F', 'S', 'S'][index]}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <p className="mt-3 text-center text-[10px] text-muted-foreground">
-        [IMAGEN: product screenshot — replace this mock with a real dashboard capture]
-      </p>
-    </div>
-  )
-}
-
-function FeatureVisual({ label }: { label: string }) {
-  return (
-    <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-xl border border-dashed bg-muted/40 p-6 text-center">
-      <div className="mb-4 grid w-full max-w-xs grid-cols-3 gap-2 opacity-60" aria-hidden="true">
-        {Array.from({ length: 6 }).map((_, index) => (
-          <div key={index} className="h-10 rounded-md border bg-background" />
-        ))}
-      </div>
-      <p className="text-sm text-muted-foreground">{label}</p>
-    </div>
+    <img
+      src={src}
+      alt={alt}
+      className="aspect-[4/3] w-full rounded-xl border bg-muted object-cover"
+      loading="lazy"
+    />
   )
 }
 
@@ -148,7 +108,13 @@ export function HomePage() {
             </p>
           </div>
           <div>
-            <MockDashboard />
+            <img
+              src={heroImage}
+              alt="Team collaborating around a laptop in a modern workspace"
+              className="aspect-[4/3] w-full rounded-xl border bg-muted object-cover shadow-sm"
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
         </div>
       </section>
@@ -223,7 +189,7 @@ export function HomePage() {
                   </Link>
                 </div>
                 <div className={reverse ? 'lg:order-1' : ''}>
-                  <FeatureVisual label={feature.image} />
+                  <FeatureVisual src={feature.image} alt={feature.alt} />
                 </div>
               </div>
             )

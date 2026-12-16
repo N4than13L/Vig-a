@@ -2,6 +2,11 @@
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { PlaceholderNote } from './placeholder-note'
+import b2bFeatureImage from '@/assets/images/b2b_feature.jpg'
+import b2bHeroImage from '@/assets/images/b2b_hero.jpg'
+import b2bTeamImage from '@/assets/images/b2b3.jpg'
+import metricsImage from '@/assets/images/metrics.jpg'
+import formatsImage from '@/assets/images/formats.jpg'
 
 type Feature = {
   id: string
@@ -9,6 +14,7 @@ type Feature = {
   summary: string
   points: readonly string[]
   image: string
+  alt: string
 }
 
 const FEATURES: readonly Feature[] = [
@@ -22,7 +28,8 @@ const FEATURES: readonly Feature[] = [
       'Filter by event type and calendar day',
       'Every row shows device, country and source',
     ],
-    image: '[IMAGEN: event explorer with filters and a results table]',
+    image: metricsImage,
+    alt: 'Team reviewing product metrics and event activity',
   },
   {
     id: 'funnels',
@@ -34,7 +41,8 @@ const FEATURES: readonly Feature[] = [
       'Conversion window in days',
       'Absolute and relative conversion rates',
     ],
-    image: '[IMAGEN: funnel with step bars and conversion labels]',
+    image: b2bFeatureImage,
+    alt: 'Business team discussing conversion and activation steps',
   },
   {
     id: 'retention',
@@ -46,7 +54,8 @@ const FEATURES: readonly Feature[] = [
       'Cohort size next to every row',
       'Colour-blind friendly table alternative',
     ],
-    image: '[IMAGEN: retention heatmap with an accompanying table]',
+    image: b2bHeroImage,
+    alt: 'B2B team collaborating around a shared workspace',
   },
   {
     id: 'segments',
@@ -58,24 +67,34 @@ const FEATURES: readonly Feature[] = [
       'Match all or any condition',
       'User table with roles and status',
     ],
-    image: '[IMAGEN: segment builder and user list]',
+    image: formatsImage,
+    alt: 'Workspace view representing audience segments and people data',
   },
 ]
 
 export function FeaturesPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:py-20">
-      <header className="max-w-2xl">
-        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Features
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          The signals a collaboration product needs
-        </h1>
-        <p className="mt-4 text-base text-pretty text-muted-foreground">
-          Vigía is a simulated analytics workspace for B2B team-collaboration tools. These screens read from the same seeded demo
-          dataset through a typed API layer.
-        </p>
+      <header className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
+        <div className="max-w-2xl">
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            Features
+          </p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            The signals a collaboration product needs
+          </h1>
+          <p className="mt-4 text-base text-pretty text-muted-foreground">
+            Vigía is a simulated analytics workspace for B2B team-collaboration tools. These screens
+            read from the same seeded demo dataset through a typed API layer.
+          </p>
+        </div>
+        <img
+          src={b2bTeamImage}
+          alt="B2B team working together on product decisions"
+          className="aspect-[4/3] w-full rounded-xl border bg-muted object-cover"
+          loading="eager"
+          fetchPriority="high"
+        />
       </header>
 
       <div className="mt-10">
@@ -93,10 +112,7 @@ export function FeaturesPage() {
             className="grid gap-6 md:grid-cols-2 md:items-center md:gap-10"
           >
             <div className={index % 2 === 1 ? 'md:order-2' : undefined}>
-              <h2
-                id={`${feature.id}-heading`}
-                className="text-2xl font-semibold tracking-tight"
-              >
+              <h2 id={`${feature.id}-heading`} className="text-2xl font-semibold tracking-tight">
                 {feature.title}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">{feature.summary}</p>
@@ -109,12 +125,13 @@ export function FeaturesPage() {
                 ))}
               </ul>
             </div>
-            <div
-              className={`flex aspect-4/3 items-center justify-center rounded-xl border border-dashed bg-muted/40 p-6 text-center text-sm text-muted-foreground ${
-                index % 2 === 1 ? 'md:order-1' : ''
-              }`}
-            >
-              {feature.image}
+            <div className={index % 2 === 1 ? 'md:order-1' : ''}>
+              <img
+                src={feature.image}
+                alt={feature.alt}
+                className="aspect-[4/3] w-full rounded-xl border bg-muted object-cover"
+                loading="lazy"
+              />
             </div>
           </section>
         ))}
